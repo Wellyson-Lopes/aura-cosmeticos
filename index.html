@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA • Cosméticos Artesanais</title>
+<meta name="description" content="Trazendo aroma e cuidados para os pequenos rituais do dia a dia. Cosméticos feitos a mão.">
+<link rel="icon" href="assets/images/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{creme:'#F3EBE0',areia:'#E8DCC9',musgo:'#4F6B4A',folha:'#7A9A5E',terra:'#6B4F3A',vinho:'#8A3B4F'},fontFamily:{serif:['Playfair Display','serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}
+</script>
+<style>
+body{background:#F3EBE0;color:#3d3128}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s ease}
+.reveal.in{opacity:1;transform:none}
+.chip{border:1px solid #6B4F3A55;transition:.2s}
+.chip[aria-pressed=true]{background:#4F6B4A;color:#fff;border-color:#4F6B4A}
+.grid-item img{transition:transform .6s}
+.grid-item:hover img{transform:scale(1.06)}
+.grid-item .ov{opacity:0;transition:.3s}
+.grid-item:hover .ov,.grid-item:focus-visible .ov{opacity:1}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.grid-item img{transition:none}}
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<header class="fixed top-0 inset-x-0 z-30 bg-creme/85 backdrop-blur border-b border-terra/10">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+    <a href="#topo" class="flex items-center gap-2"><img src="assets/images/profile.jpg" alt="Logo AURA" class="w-8 h-8 rounded-full"><span class="font-serif text-lg text-terra">AURA</span></a>
+    <nav class="hidden md:flex gap-6 text-sm text-terra">
+      <a href="#manifesto" class="hover:text-musgo">Quem somos</a>
+      <a href="#produtos" class="hover:text-musgo">Produtos</a>
+      <a href="#natal" class="hover:text-musgo">Natal</a>
+      <a href="#encomenda" class="hover:text-musgo">Encomende</a>
+      <a href="#feed" class="hover:text-musgo">Instagram</a>
+    </nav>
+    <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="bg-musgo text-white text-sm px-4 py-2 rounded-full">Encomendar</a>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="pt-24 pb-16 px-4">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    <div class="reveal">
+      <span class="inline-block text-xs tracking-[.2em] uppercase text-musgo border border-musgo/40 rounded-full px-3 py-1 mb-6">Cosméticos feitos a mão ✨</span>
+      <h1 class="font-serif text-5xl md:text-7xl leading-[1.05] text-terra">Aroma e cuidado nos <em class="text-musgo">pequenos rituais</em> do dia a dia</h1>
+      <p class="mt-6 text-lg text-terra/80 max-w-md">Trazendo aroma e cuidados para os pequenos rituais do dia a dia 🧼🫧🌿🧴</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#encomenda" class="bg-musgo text-white px-6 py-3 rounded-full font-medium">Encomende pelo WhatsApp</a>
+        <a href="#produtos" class="border border-terra/40 text-terra px-6 py-3 rounded-full">Ver produtos</a>
+      </div>
+      <div class="mt-10 flex items-center gap-4 text-sm text-terra/80">
+        <img src="assets/images/profile.jpg" alt="AURA Cosméticos Artesanais" class="w-12 h-12 rounded-full ring-2 ring-white">
+        <div><b>@auracosmeticosartesanais</b><br>178 seguidores no Instagram</div>
+      </div>
+    </div>
+    <div class="reveal relative">
+      <div class="absolute -inset-4 bg-areia rounded-[2.5rem] rotate-3"></div>
+      <img src="assets/images/post_1.jpg" alt="Sabonete artesanal de Argila Verde e Alecrim" class="relative rounded-[2rem] w-full max-h-[600px] object-cover shadow-xl">
+      <div class="absolute -bottom-4 left-4 bg-white rounded-2xl px-4 py-3 shadow-lg text-sm"><span class="font-serif text-terra">Argila Verde e Alecrim</span><br><span class="text-musgo">Purifica · Equilibra · Revitaliza</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto" class="py-20 px-4 bg-musgo text-creme">
+  <div class="max-w-4xl mx-auto grid md:grid-cols-[1fr_1.4fr] gap-10 items-center">
+    <img src="assets/images/post_7.jpg" alt="Definição de Aura: a luz sutil e energia que envolve cada indivíduo" class="reveal rounded-2xl shadow-2xl">
+    <div class="reveal">
+      <p class="text-xs tracking-[.2em] uppercase opacity-70 mb-4">Quem somos</p>
+      <blockquote class="font-serif text-3xl md:text-4xl leading-snug">“a luz sutil / energia que envolve cada indivíduo”</blockquote>
+      <p class="mt-6 opacity-90">Aura, no sentido de “sopro leve”, “atmosfera suave” ou “ar que se move”: é assim que a AURA pensa cada cosmético artesanal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[.2em] uppercase text-musgo">Produtos</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2 mb-12">Sabonetes artesanais</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
+        <span class="block font-serif text-5xl text-areia px-5 pt-4">01</span>
+        <img src="assets/images/post_1.jpg" alt="Sabonete Argila Verde e Alecrim" class="w-full h-64 object-cover" loading="lazy">
+        <div class="p-5"><h3 class="font-serif text-xl text-terra">Argila Verde e Alecrim</h3><p class="text-sm text-terra/70 mt-1">Purifica · Equilibra · Revitaliza</p>
+        <button data-prod="Argila Verde e Alecrim" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
+      </article>
+      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
+        <span class="block font-serif text-5xl text-areia px-5 pt-4">02</span>
+        <img src="assets/images/post_5.jpg" alt="Sabonete Argila Branca e Rosa Mosqueta" class="w-full h-64 object-cover object-bottom" loading="lazy">
+        <div class="p-5"><h3 class="font-serif text-xl text-terra">Argila Branca e Rosa Mosqueta</h3><p class="text-sm text-terra/70 mt-1">Hidrata · Nutre · Suaviza</p>
+        <button data-prod="Argila Branca e Rosa Mosqueta" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
+      </article>
+      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
+        <span class="block font-serif text-5xl text-areia px-5 pt-4">03</span>
+        <img src="assets/images/post_6.jpg" alt="Sabonete de Camomila e Flor de Laranjeira" class="w-full h-64 object-cover" loading="lazy">
+        <div class="p-5"><h3 class="font-serif text-xl text-terra">Camomila e Flor de Laranjeira</h3><p class="text-sm text-terra/70 mt-1">Sabonete artesanal</p>
+        <button data-prod="Camomila e Flor de Laranjeira" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
+      </article>
+      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
+        <span class="block font-serif text-5xl text-areia px-5 pt-4">04</span>
+        <img src="assets/images/post_4.jpg" alt="Sabonetes Divertidas Mentes" class="w-full h-64 object-cover" loading="lazy">
+        <div class="p-5"><h3 class="font-serif text-xl text-terra">Divertidas-Mentes</h3><p class="text-sm text-terra/70 mt-1">Sabonete artesanal</p>
+        <button data-prod="Divertidas-Mentes" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NATAL -->
+<section id="natal" class="py-20 px-4 bg-areia">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+    <img src="assets/images/post_3.jpg" alt="Catálogo de Natal AURA" class="reveal rounded-2xl shadow-xl w-full" loading="lazy">
+    <div class="reveal">
+      <p class="text-xs tracking-[.2em] uppercase text-vinho">Natal 🎄</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Catálogo de Natal</h2>
+      <p class="mt-4 text-terra/80">Sabonetes artesanais com laços e detalhes natalinos. Peça o catálogo completo pelo WhatsApp.</p>
+      <button data-prod="o Catálogo de Natal" class="pick mt-6 bg-vinho text-white px-6 py-3 rounded-full">Pedir o catálogo</button>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section class="py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="font-serif text-4xl text-terra text-center mb-12">Como encomendar</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">01</span><h3 class="font-serif text-xl text-terra mt-2">Escolha</h3><p class="text-terra/70 mt-1">Selecione o produto que você quer abaixo.</p></div>
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">02</span><h3 class="font-serif text-xl text-terra mt-2">Envie a mensagem</h3><p class="text-terra/70 mt-1">Geramos o texto e abrimos o WhatsApp da AURA.</p></div>
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">03</span><h3 class="font-serif text-xl text-terra mt-2">Receba</h3><p class="text-terra/70 mt-1">Combine detalhes da encomenda diretamente com a AURA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAGEM WHATSAPP -->
+<section id="encomenda" class="py-20 px-4 bg-musgo text-creme">
+  <div class="max-w-2xl mx-auto text-center">
+    <h2 class="font-serif text-4xl">Encomende pelo WhatsApp</h2>
+    <p class="mt-3 opacity-90">O que você procura?</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2" id="chips" role="group" aria-label="Escolha o interesse">
+      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Argila Verde e Alecrim">Argila Verde e Alecrim</button>
+      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Argila Branca e Rosa Mosqueta">Argila Branca e Rosa Mosqueta</button>
+      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Camomila e Flor de Laranjeira">Camomila e Flor de Laranjeira</button>
+      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Divertidas-Mentes">Divertidas-Mentes</button>
+      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="o Catálogo de Natal">Catálogo de Natal</button>
+    </div>
+    <p id="msg" class="mt-6 bg-white/10 rounded-xl p-4 text-sm"></p>
+    <a id="wa" href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="mt-6 inline-block bg-white text-musgo font-medium px-8 py-3 rounded-full">Abrir WhatsApp</a>
+    <p id="copied" class="mt-3 text-xs opacity-80 h-4" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- FEED -->
+<section id="feed" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-end justify-between mb-8 flex-wrap gap-2">
+      <h2 class="font-serif text-4xl text-terra">No Instagram</h2>
+      <a href="https://www.instagram.com/auracosmeticosartesanais" target="_blank" rel="noopener" class="text-musgo underline">@auracosmeticosartesanais</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/reel/DgPnowQpyT_/"><img src="assets/images/post_1.jpg" alt="Reel: sabonete Argila Verde e Alecrim" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/p/DgAvK2JHbk8/"><img src="assets/images/post_3.jpg" alt="Catálogo de Natal" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/reel/Df78zKPJoJW/"><img src="assets/images/post_4.jpg" alt="Reel: Divertidas-Mentes" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/p/Df7bJZCFgvn/"><img src="assets/images/post_5.jpg" alt="Benefícios da argila branca com rosa mosqueta" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/p/Df0BLnKJL85/"><img src="assets/images/post_6.jpg" alt="Sabonete de Camomila e Flor de Laranjeira" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+      <a class="grid-item relative block overflow-hidden rounded-xl aspect-square" target="_blank" rel="noopener" href="https://www.instagram.com/auracosmeticosartesanais/p/DfPqcxTHDZ9/"><img src="assets/images/post_7.jpg" alt="Definição de Aura" class="w-full h-full object-cover" loading="lazy"><span class="ov absolute inset-0 bg-musgo/70 text-white flex items-center justify-center text-sm">Ver no Instagram</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="py-10 px-4 bg-terra text-creme text-center text-sm">
+  <img src="assets/images/profile.jpg" alt="AURA" class="w-14 h-14 rounded-full mx-auto mb-3">
+  <p class="font-serif text-xl">AURA • Cosméticos Artesanais</p>
+  <p class="opacity-80 mt-1">Cosméticos feitos a mão ✨</p>
+  <p class="mt-3"><a class="underline" href="https://www.instagram.com/auracosmeticosartesanais" target="_blank" rel="noopener">Instagram</a> · <a class="underline" href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+
+<script>
+const chips=[...document.querySelectorAll('#chips .chip')],msg=document.getElementById('msg'),wa=document.getElementById('wa'),copied=document.getElementById('copied');
+let current='';
+function setProd(v){
+  current=v;
+  chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));
+  msg.textContent=v?`Olá, AURA! Vi o site e quero encomendar: ${v}. Pode me passar mais informações?`:'Selecione uma opção acima para gerar sua mensagem.';
+}
+chips.forEach(c=>c.addEventListener('click',()=>setProd(c.dataset.v)));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{setProd(b.dataset.prod);document.getElementById('encomenda').scrollIntoView({behavior:'smooth'})}));
+// O link wa.me/message não aceita texto pré-preenchido: copiamos a mensagem para colar na conversa.
+wa.addEventListener('click',()=>{
+  if(!current)return;
+  try{navigator.clipboard.writeText(msg.textContent).then(()=>{copied.textContent='Mensagem copiada: cole na conversa do WhatsApp.'})}catch(e){}
+});
+setProd('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
