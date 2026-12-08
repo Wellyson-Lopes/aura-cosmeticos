@@ -10,48 +10,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
-tailwind.config={theme:{extend:{colors:{creme:'#F3EBE0',areia:'#E8DCC9',musgo:'#4F6B4A',folha:'#7A9A5E',terra:'#6B4F3A',vinho:'#8A3B4F'},fontFamily:{serif:['Playfair Display','serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}
+tailwind.config={theme:{extend:{colors:{creme:'#F3EBE0',areia:'#E8DCC9',musgo:'#4F6B4A',folha:'#7A9A5E',terra:'#6B4F3A',vinho:'#8A3B4F',ardosia:'#4A5F6B',pomar:'#A85A22'},fontFamily:{serif:['Playfair Display','serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}
 </script>
 <style>
+html,body{overflow-x:hidden;max-width:100%}
 body{background:#F3EBE0;color:#3d3128}
 .reveal{opacity:0;transform:translateY(24px);transition:.8s ease}
 .reveal.in{opacity:1;transform:none}
 .chip{border:1px solid #6B4F3A55;transition:.2s}
 .chip[aria-pressed=true]{background:#4F6B4A;color:#fff;border-color:#4F6B4A}
+.opt{border:1px solid #6B4F3A55;color:#6B4F3A;transition:.2s}
+.opt:hover{border-color:#4F6B4A}
+.opt[aria-pressed=true]{background:#4F6B4A;color:#fff;border-color:#4F6B4A}
+#enviar.off{opacity:.45;pointer-events:none}
+.pcard img{transition:transform .6s}
+.pcard:hover img{transform:scale(1.05)}
+.pcard .go{transition:.2s}
+.pcard:hover .go{gap:.6rem}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 .grid-item img{transition:transform .6s}
 .grid-item:hover img{transform:scale(1.06)}
 .grid-item .ov{opacity:0;transition:.3s}
 .grid-item:hover .ov,.grid-item:focus-visible .ov{opacity:1}
-@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.grid-item img{transition:none}}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.grid-item img,.pcard img{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="font-sans antialiased">
 
 <header class="fixed top-0 inset-x-0 z-30 bg-creme/85 backdrop-blur border-b border-terra/10">
-  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+  <div class="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
     <a href="#topo" class="flex items-center gap-2"><img src="assets/images/profile.jpg" alt="Logo AURA" class="w-8 h-8 rounded-full"><span class="font-serif text-lg text-terra">AURA</span></a>
     <nav class="hidden md:flex gap-6 text-sm text-terra">
       <a href="#manifesto" class="hover:text-musgo">Quem somos</a>
-      <a href="#produtos" class="hover:text-musgo">Produtos</a>
-      <a href="#natal" class="hover:text-musgo">Natal</a>
-      <a href="#encomenda" class="hover:text-musgo">Encomende</a>
+      <a href="#colecoes" class="hover:text-musgo">Coleções</a>
+      <a href="#personalize" class="hover:text-musgo">Personalize</a>
+      <a href="#tematicos" class="hover:text-musgo">Eventos e datas</a>
+      <a href="#embalagens" class="hover:text-musgo">Embalagens</a>
       <a href="#feed" class="hover:text-musgo">Instagram</a>
     </nav>
-    <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="bg-musgo text-white text-sm px-4 py-2 rounded-full">Encomendar</a>
+    <button id="menuBtn" type="button" class="md:hidden ml-auto mr-1 sm:mr-3 w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMovel"><span class="block w-5 h-0.5 bg-terra"></span><span class="block w-5 h-0.5 bg-terra"></span><span class="block w-5 h-0.5 bg-terra"></span></button>
+    <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="wa-link bg-musgo text-white text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-full" data-msg="Olá, AURA! Vi o site e gostaria de fazer uma encomenda.">Encomendar</a>
   </div>
+  <nav id="menuMovel" class="hidden md:hidden border-t border-terra/10 bg-creme px-4 py-2 text-terra">
+    <a href="#manifesto" class="block py-3">Quem somos</a>
+    <a href="#colecoes" class="block py-3 border-t border-terra/10">Coleções</a>
+    <a href="#personalize" class="block py-3 border-t border-terra/10">Personalize</a>
+    <a href="#tematicos" class="block py-3 border-t border-terra/10">Eventos e datas</a>
+    <a href="#embalagens" class="block py-3 border-t border-terra/10">Embalagens</a>
+    <a href="#feed" class="block py-3 border-t border-terra/10">Instagram</a>
+  </nav>
 </header>
 
 <main id="topo">
 <!-- HERO -->
-<section class="pt-24 pb-16 px-4">
+<section class="pt-24 pb-16 px-4 overflow-hidden">
   <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
     <div class="reveal">
       <span class="inline-block text-xs tracking-[.2em] uppercase text-musgo border border-musgo/40 rounded-full px-3 py-1 mb-6">Cosméticos feitos a mão ✨</span>
       <h1 class="font-serif text-5xl md:text-7xl leading-[1.05] text-terra">Aroma e cuidado nos <em class="text-musgo">pequenos rituais</em> do dia a dia</h1>
       <p class="mt-6 text-lg text-terra/80 max-w-md">Trazendo aroma e cuidados para os pequenos rituais do dia a dia 🧼🫧🌿🧴</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#encomenda" class="bg-musgo text-white px-6 py-3 rounded-full font-medium">Encomende pelo WhatsApp</a>
-        <a href="#produtos" class="border border-terra/40 text-terra px-6 py-3 rounded-full">Ver produtos</a>
+        <a href="#colecoes" class="bg-musgo text-white px-6 py-3 rounded-full font-medium">Ver as coleções</a>
+        <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="wa-link border border-terra/40 text-terra px-6 py-3 rounded-full" data-msg="Olá, AURA! Vi o site e gostaria de conversar sobre uma encomenda.">Falar no WhatsApp</a>
       </div>
       <div class="mt-10 flex items-center gap-4 text-sm text-terra/80">
         <img src="assets/images/profile.jpg" alt="AURA Cosméticos Artesanais" class="w-12 h-12 rounded-full ring-2 ring-white">
@@ -59,7 +79,7 @@ body{background:#F3EBE0;color:#3d3128}
       </div>
     </div>
     <div class="reveal relative">
-      <div class="absolute -inset-4 bg-areia rounded-[2.5rem] rotate-3"></div>
+      <div class="absolute -inset-2 md:-inset-4 bg-areia rounded-[2.5rem] rotate-3"></div>
       <img src="assets/images/post_1.jpg" alt="Sabonete artesanal de Argila Verde e Alecrim" class="relative rounded-[2rem] w-full max-h-[600px] object-cover shadow-xl">
       <div class="absolute -bottom-4 left-4 bg-white rounded-2xl px-4 py-3 shadow-lg text-sm"><span class="font-serif text-terra">Argila Verde e Alecrim</span><br><span class="text-musgo">Purifica · Equilibra · Revitaliza</span></div>
     </div>
@@ -78,80 +98,112 @@ body{background:#F3EBE0;color:#3d3128}
   </div>
 </section>
 
-<!-- PRODUTOS -->
-<section id="produtos" class="py-20 px-4">
-  <div class="max-w-6xl mx-auto">
-    <p class="text-xs tracking-[.2em] uppercase text-musgo">Produtos</p>
-    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2 mb-12">Sabonetes artesanais</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
-        <span class="block font-serif text-5xl text-areia px-5 pt-4">01</span>
-        <img src="assets/images/post_1.jpg" alt="Sabonete Argila Verde e Alecrim" class="w-full h-64 object-cover" loading="lazy">
-        <div class="p-5"><h3 class="font-serif text-xl text-terra">Argila Verde e Alecrim</h3><p class="text-sm text-terra/70 mt-1">Purifica · Equilibra · Revitaliza</p>
-        <button data-prod="Argila Verde e Alecrim" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
-      </article>
-      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
-        <span class="block font-serif text-5xl text-areia px-5 pt-4">02</span>
-        <img src="assets/images/post_5.jpg" alt="Sabonete Argila Branca e Rosa Mosqueta" class="w-full h-64 object-cover object-bottom" loading="lazy">
-        <div class="p-5"><h3 class="font-serif text-xl text-terra">Argila Branca e Rosa Mosqueta</h3><p class="text-sm text-terra/70 mt-1">Hidrata · Nutre · Suaviza</p>
-        <button data-prod="Argila Branca e Rosa Mosqueta" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
-      </article>
-      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
-        <span class="block font-serif text-5xl text-areia px-5 pt-4">03</span>
-        <img src="assets/images/post_6.jpg" alt="Sabonete de Camomila e Flor de Laranjeira" class="w-full h-64 object-cover" loading="lazy">
-        <div class="p-5"><h3 class="font-serif text-xl text-terra">Camomila e Flor de Laranjeira</h3><p class="text-sm text-terra/70 mt-1">Sabonete artesanal</p>
-        <button data-prod="Camomila e Flor de Laranjeira" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
-      </article>
-      <article class="reveal bg-white rounded-2xl overflow-hidden shadow-sm">
-        <span class="block font-serif text-5xl text-areia px-5 pt-4">04</span>
-        <img src="assets/images/post_4.jpg" alt="Sabonetes Divertidas Mentes" class="w-full h-64 object-cover" loading="lazy">
-        <div class="p-5"><h3 class="font-serif text-xl text-terra">Divertidas-Mentes</h3><p class="text-sm text-terra/70 mt-1">Sabonete artesanal</p>
-        <button data-prod="Divertidas-Mentes" class="pick mt-4 text-sm text-musgo underline">Quero este</button></div>
-      </article>
+<!-- FEITO A MAO -->
+<section class="py-20 px-4">
+  <div class="max-w-5xl mx-auto text-center">
+    <p class="text-xs tracking-[.2em] uppercase text-musgo">Feito à mão, feito com afeto</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2 max-w-3xl mx-auto leading-tight">Cada sabonete leva o cuidado de quem faz pensando em quem vai receber</h2>
+    <div class="grid md:grid-cols-3 gap-6 mt-12 text-left">
+      <div class="reveal bg-white rounded-2xl p-7 shadow-sm"><span class="text-3xl">🤲</span><h3 class="font-serif text-2xl text-terra mt-3">Feito à mão</h3><p class="text-terra/75 mt-2">Um sabonete de cada vez, com atenção a cada detalhe: do formato ao rótulo.</p></div>
+      <div class="reveal bg-white rounded-2xl p-7 shadow-sm"><span class="text-3xl">🌿</span><h3 class="font-serif text-2xl text-terra mt-3">Aromas que abraçam</h3><p class="text-terra/75 mt-2">Flores, ervas, grãos e frutas. Cheiros que lembram a natureza e a casa da gente.</p></div>
+      <div class="reveal bg-white rounded-2xl p-7 shadow-sm"><span class="text-3xl">🎁</span><h3 class="font-serif text-2xl text-terra mt-3">Do seu jeito</h3><p class="text-terra/75 mt-2">Escolha o formato, o aroma e até a embalagem. Também fazemos para eventos e presentes.</p></div>
     </div>
   </div>
 </section>
 
-<!-- NATAL -->
-<section id="natal" class="py-20 px-4 bg-areia">
-  <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-    <img src="assets/images/post_3.jpg" alt="Catálogo de Natal AURA" class="reveal rounded-2xl shadow-xl w-full" loading="lazy">
+<!-- COLECOES -->
+<section id="colecoes" class="pt-4 pb-10 px-4">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[.2em] uppercase text-musgo">Nosso catálogo</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Quatro coleções de sabonetes artesanais</h2>
+    <p class="text-terra/75 mt-3 max-w-xl">Toque no sabonete que você gostou e a gente conversa pelo WhatsApp.</p>
+    <div id="colnav" class="mt-6 flex flex-wrap gap-2"></div>
+  </div>
+</section>
+<div id="colecoes-lista"></div>
+
+<!-- PERSONALIZE -->
+<section id="personalize" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
     <div class="reveal">
-      <p class="text-xs tracking-[.2em] uppercase text-vinho">Natal 🎄</p>
-      <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Catálogo de Natal</h2>
-      <p class="mt-4 text-terra/80">Sabonetes artesanais com laços e detalhes natalinos. Peça o catálogo completo pelo WhatsApp.</p>
-      <button data-prod="o Catálogo de Natal" class="pick mt-6 bg-vinho text-white px-6 py-3 rounded-full">Pedir o catálogo</button>
+      <p class="text-xs tracking-[.2em] uppercase text-musgo">Personalização</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Monte o seu sabonete</h2>
+      <p class="mt-4 text-terra/80 max-w-md">Aqui você tem liberdade para criar. Escolha o tamanho e o aroma, e a AURA faz do seu jeito.</p>
+      <div class="grid grid-cols-3 gap-3 mt-8">
+        <figure><img src="assets/images/catalogo/massageador.jpg" alt="Sabonete massageador" class="rounded-xl aspect-[4/3] object-cover w-full" loading="lazy"><figcaption class="mt-2 font-serif text-terra">Massageador</figcaption><span class="text-sm text-terra/70">120 g</span></figure>
+        <figure><img src="assets/images/catalogo/medio.jpg" alt="Sabonete médio" class="rounded-xl aspect-[4/3] object-cover w-full" loading="lazy"><figcaption class="mt-2 font-serif text-terra">Médio</figcaption><span class="text-sm text-terra/70">75 g</span></figure>
+        <figure><img src="assets/images/catalogo/mini.jpg" alt="Sabonete mini" class="rounded-xl aspect-[4/3] object-cover w-full" loading="lazy"><figcaption class="mt-2 font-serif text-terra">Mini</figcaption><span class="text-sm text-terra/70">45 g</span></figure>
+      </div>
+      <div class="mt-6 bg-musgo/10 rounded-2xl p-5 text-terra">
+        <b class="font-serif text-lg">Trio de minis</b>
+        <p class="text-sm mt-1">Escolha três minis para formar o seu trio. Também dá para montar com argila ou carvão ativado.</p>
+      </div>
     </div>
+    <div class="reveal bg-white rounded-3xl p-6 md:p-8 shadow-sm" id="montador">
+      <h3 class="font-serif text-3xl text-terra">Escolha e envie</h3>
+      <fieldset class="mt-5"><legend class="text-xs tracking-[.15em] uppercase text-musgo mb-2">1 · Tamanho</legend><div class="flex flex-wrap gap-2" data-grupo="tamanho"></div></fieldset>
+      <fieldset class="mt-5"><legend class="text-xs tracking-[.15em] uppercase text-musgo mb-2">2 · Fragrância</legend><div class="flex flex-wrap gap-2" data-grupo="fragrancia"></div><p class="text-xs text-terra/60 mt-2">Não achou o seu aroma? Escreva nas observações.</p></fieldset>
+      <fieldset class="mt-5"><legend class="text-xs tracking-[.15em] uppercase text-musgo mb-2">3 · Estilo</legend><div class="flex flex-wrap gap-2" data-grupo="estilo"></div></fieldset>
+      <label class="block mt-5 text-xs tracking-[.15em] uppercase text-musgo" for="obs">Observações (opcional)</label>
+      <textarea id="obs" rows="2" class="mt-2 w-full rounded-xl border border-terra/25 bg-creme/50 p-3 text-sm text-terra" placeholder="Ex.: quantidade, cor, para presente, embalagem..."></textarea>
+      <p class="text-xs tracking-[.15em] uppercase text-musgo mt-5 mb-2">Sua mensagem</p>
+      <p id="previa" class="bg-creme rounded-xl p-4 text-sm text-terra whitespace-pre-line"></p>
+      <a id="enviar" href="#" target="_blank" rel="noopener" class="mt-5 inline-block bg-musgo text-white px-6 py-3 rounded-full font-medium">Enviar pelo WhatsApp</a>
+      <p id="aviso" class="text-xs text-terra/60 mt-2 h-4"></p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMATICOS / EVENTOS -->
+<section id="tematicos" class="py-20 px-4 bg-areia">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[.2em] uppercase text-vinho">Sob encomenda</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Sabonetes temáticos, para eventos e datas especiais</h2>
+    <p class="mt-4 text-terra/80 max-w-2xl">Lembrancinhas com a cara do seu evento. Escolha as cores e os aromas, e criamos a etiqueta com a sua logo ou com a arte que você preferir. Ótimo para festas, encontros de empresas e campanhas.</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+      <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" data-msg="Olá, AURA! Vi o site e quero saber mais sobre os sabonetes do Outubro Rosa." data-img="assets/images/catalogo/outubro-rosa.jpg" class="wa-link pcard reveal block bg-white rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-hidden"><img src="assets/images/catalogo/outubro-rosa.jpg" alt="Sabonetes do Outubro Rosa com laço rosa na etiqueta" class="w-full aspect-[4/3] object-cover" loading="lazy"></div>
+        <div class="p-5"><h3 class="font-serif text-2xl text-terra">Outubro Rosa</h3><p class="text-sm text-terra/70 mt-1">Para campanhas e ações de conscientização.</p><span class="go inline-flex items-center gap-2 mt-4 text-sm text-musgo font-medium">Pedir no WhatsApp <span aria-hidden="true">→</span></span></div>
+      </a>
+      <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" data-msg="Olá, AURA! Vi o site e quero saber mais sobre os sabonetes Divertidas-Mentes." data-img="assets/images/catalogo/divertidas-mentes.jpg" class="wa-link pcard reveal block bg-white rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-hidden"><img src="assets/images/catalogo/divertidas-mentes.jpg" alt="Sabonetes coloridos Divertidas-Mentes" class="w-full aspect-[4/3] object-cover" loading="lazy"></div>
+        <div class="p-5"><h3 class="font-serif text-2xl text-terra">Divertidas-Mentes</h3><p class="text-sm text-terra/70 mt-1">Coloridos e cheios de personalidade, ótimos para festas.</p><span class="go inline-flex items-center gap-2 mt-4 text-sm text-musgo font-medium">Pedir no WhatsApp <span aria-hidden="true">→</span></span></div>
+      </a>
+      <a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" data-msg="Olá, AURA! Vi o site e quero saber mais sobre os sabonetes de Natal." data-img="assets/images/catalogo/natal.jpg" class="wa-link pcard reveal block bg-white rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-hidden"><img src="assets/images/catalogo/natal.jpg" alt="Sabonetes de Natal com laços e detalhes natalinos" class="w-full aspect-[4/3] object-cover" loading="lazy"></div>
+        <div class="p-5"><h3 class="font-serif text-2xl text-terra">Natal 🎄</h3><p class="text-sm text-terra/70 mt-1">Laços e detalhes natalinos para presentear.</p><span class="go inline-flex items-center gap-2 mt-4 text-sm text-musgo font-medium">Pedir no WhatsApp <span aria-hidden="true">→</span></span></div>
+      </a>
+    </div>
+    <div class="mt-8"><a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="wa-link inline-block bg-vinho text-white px-6 py-3 rounded-full" data-msg="Olá, AURA! Quero fazer sabonetes personalizados para um evento. Podemos conversar?">Quero para o meu evento</a></div>
+  </div>
+</section>
+
+<!-- EMBALAGENS -->
+<section id="embalagens" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-[.2em] uppercase text-musgo">Apresentação</p>
+    <h2 class="font-serif text-4xl md:text-5xl text-terra mt-2">Embalagens para presentear</h2>
+    <p class="mt-3 text-terra/75">Escolha como você quer receber ou presentear.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+      <figure class="reveal"><img src="assets/images/catalogo/caixinhas.jpg" alt="Caixinha com sabonete, toalhinha e bucha" class="rounded-2xl aspect-[16/10] object-cover w-full" loading="lazy"><figcaption class="mt-3 font-serif text-xl text-terra">Caixinhas</figcaption><p class="text-sm text-terra/70">Para presentes e kits de cosméticos.</p></figure>
+      <figure class="reveal"><img src="assets/images/catalogo/organza.jpg" alt="Saquinho de organza com três sabonetes" class="rounded-2xl aspect-[16/10] object-cover w-full" loading="lazy"><figcaption class="mt-3 font-serif text-xl text-terra">Saquinhos de organza</figcaption><p class="text-sm text-terra/70">Uma apresentação delicada para presentear.</p></figure>
+      <figure class="reveal"><img src="assets/images/catalogo/fitinha.jpg" alt="Sabonetes amarrados com fitinha dourada" class="rounded-2xl aspect-[16/10] object-cover w-full" loading="lazy"><figcaption class="mt-3 font-serif text-xl text-terra">Com fitinha</figcaption><p class="text-sm text-terra/70">Para até três sabonetes do mesmo formato.</p></figure>
+      <figure class="reveal"><img src="assets/images/catalogo/kraft.jpg" alt="Sabonete embrulhado em papel kraft" class="rounded-2xl aspect-[16/10] object-cover w-full" loading="lazy"><figcaption class="mt-3 font-serif text-xl text-terra">Papel de seda ou kraft</figcaption><p class="text-sm text-terra/70">Para um único sabonete.</p></figure>
+    </div>
+    <p class="mt-8 text-terra/80">Ao fazer o pedido, é só dizer qual embalagem você escolheu, que a gente combina os detalhes.</p>
   </div>
 </section>
 
 <!-- JORNADA -->
-<section class="py-20 px-4">
+<section class="py-20 px-4 bg-areia/60">
   <div class="max-w-5xl mx-auto">
     <h2 class="font-serif text-4xl text-terra text-center mb-12">Como encomendar</h2>
     <div class="grid md:grid-cols-3 gap-8">
-      <div class="reveal"><span class="font-serif text-6xl text-folha/60">01</span><h3 class="font-serif text-xl text-terra mt-2">Escolha</h3><p class="text-terra/70 mt-1">Selecione o produto que você quer abaixo.</p></div>
-      <div class="reveal"><span class="font-serif text-6xl text-folha/60">02</span><h3 class="font-serif text-xl text-terra mt-2">Envie a mensagem</h3><p class="text-terra/70 mt-1">Geramos o texto e abrimos o WhatsApp da AURA.</p></div>
-      <div class="reveal"><span class="font-serif text-6xl text-folha/60">03</span><h3 class="font-serif text-xl text-terra mt-2">Receba</h3><p class="text-terra/70 mt-1">Combine detalhes da encomenda diretamente com a AURA.</p></div>
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">01</span><h3 class="font-serif text-xl text-terra mt-2">Escolha</h3><p class="text-terra/70 mt-1">Passeie pelas coleções e toque no sabonete que você gostou.</p></div>
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">02</span><h3 class="font-serif text-xl text-terra mt-2">Fale com a gente</h3><p class="text-terra/70 mt-1">Abrimos o WhatsApp da AURA com a mensagem e a foto já prontas. É só enviar.</p></div>
+      <div class="reveal"><span class="font-serif text-6xl text-folha/60">03</span><h3 class="font-serif text-xl text-terra mt-2">Receba</h3><p class="text-terra/70 mt-1">Combine tamanho, aroma e embalagem diretamente com a AURA.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- TRIAGEM WHATSAPP -->
-<section id="encomenda" class="py-20 px-4 bg-musgo text-creme">
-  <div class="max-w-2xl mx-auto text-center">
-    <h2 class="font-serif text-4xl">Encomende pelo WhatsApp</h2>
-    <p class="mt-3 opacity-90">O que você procura?</p>
-    <div class="mt-6 flex flex-wrap justify-center gap-2" id="chips" role="group" aria-label="Escolha o interesse">
-      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Argila Verde e Alecrim">Argila Verde e Alecrim</button>
-      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Argila Branca e Rosa Mosqueta">Argila Branca e Rosa Mosqueta</button>
-      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Camomila e Flor de Laranjeira">Camomila e Flor de Laranjeira</button>
-      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="Divertidas-Mentes">Divertidas-Mentes</button>
-      <button class="chip text-creme px-4 py-2 rounded-full" aria-pressed="false" data-v="o Catálogo de Natal">Catálogo de Natal</button>
-    </div>
-    <p id="msg" class="mt-6 bg-white/10 rounded-xl p-4 text-sm"></p>
-    <a id="wa" href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="mt-6 inline-block bg-white text-musgo font-medium px-8 py-3 rounded-full">Abrir WhatsApp</a>
-    <p id="copied" class="mt-3 text-xs opacity-80 h-4" aria-live="polite"></p>
+    <div class="text-center mt-12"><a href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" class="wa-link inline-block bg-musgo text-white px-8 py-3 rounded-full font-medium" data-msg="Olá, AURA! Vi o site e gostaria de fazer uma encomenda.">Encomendar pelo WhatsApp</a></div>
   </div>
 </section>
 
@@ -178,27 +230,99 @@ body{background:#F3EBE0;color:#3d3128}
   <img src="assets/images/profile.jpg" alt="AURA" class="w-14 h-14 rounded-full mx-auto mb-3">
   <p class="font-serif text-xl">AURA • Cosméticos Artesanais</p>
   <p class="opacity-80 mt-1">Cosméticos feitos a mão ✨</p>
-  <p class="mt-3"><a class="underline" href="https://www.instagram.com/auracosmeticosartesanais" target="_blank" rel="noopener">Instagram</a> · <a class="underline" href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p class="mt-3"><a class="underline" href="https://www.instagram.com/auracosmeticosartesanais" target="_blank" rel="noopener">Instagram</a> · <a class="wa-link underline" href="https://wa.me/message/KKG336TDERGNG1" target="_blank" rel="noopener" data-msg="Olá, AURA! Vi o site e gostaria de conversar.">WhatsApp</a></p>
 </footer>
 
 <script>
-const chips=[...document.querySelectorAll('#chips .chip')],msg=document.getElementById('msg'),wa=document.getElementById('wa'),copied=document.getElementById('copied');
-let current='';
-function setProd(v){
-  current=v;
-  chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));
-  msg.textContent=v?`Olá, AURA! Vi o site e quero encomendar: ${v}. Pode me passar mais informações?`:'Selecione uma opção acima para gerar sua mensagem.';
+const WA='#';
+const COLECOES=[
+ {id:'floral',nome:'Floral Herbal',desc:'Flores e ervas em combinações delicadas e frescas.',cor:'musgo',bg:'',
+  fmt:[['Massageador','120 g'],['Médio','75 g'],['Mini','45 g']],
+  itens:[['Camomila e flor de laranjeira','Floral suave, com doçura delicada.','camomila'],['Hortelã e alecrim','Herbal fresco, com toque mentolado.','hortela'],['Jasmim e lavanda','Floral delicado, com um fundo herbal.','jasmim'],['Hibisco e rosas','Floral vivo, com a delicadeza das rosas.','hibisco'],['Erva-doce e capim-limão','Doçura herbal com um toque cítrico.','erva-doce'],['Bambu e algodão','Frescor verde com um toque suave.','bambu'],['Alfazema','Floral suave, com um toque herbal.','alfazema']]},
+ {id:'minerium',nome:'Minerium',desc:'Argilas, carvão ativado, óleos e extratos para o cuidado diário da pele.',cor:'ardosia',bg:'bg-[#E3EAEA]',
+  fmt:[['Molde','85 g'],['Mini','45 g']],
+  itens:[['Argila verde e alecrim','Limpeza com sensação de frescor.','argila-verde'],['Argila branca e rosa mosqueta','Limpeza suave, com toque macio.','argila-branca'],['Carvão ativado','Ajuda a remover impurezas na lavagem.','carvao']]},
+ {id:'grano',nome:'Grano',desc:'Grãos, especiarias e aromas que lembram a cozinha de casa.',cor:'terra',bg:'bg-[#EADFD0]',
+  fmt:[['Massageador','120 g'],['Médio','75 g'],['Mini','45 g']],
+  itens:[['Aveia e mel','Aroma adocicado e sensação de maciez.','aveia-mel'],['Café e baunilha','Café torrado com a doçura da baunilha.','cafe-baunilha'],['Canela','Aroma quente e levemente adocicado.','canela']]},
+ {id:'pomar',nome:'Pomar',desc:'Aromas frutados para o banho.',cor:'pomar',bg:'bg-[#F6E6D6]',
+  fmt:[['Massageador','120 g'],['Design artístico','100 g'],['Médio','75 g'],['Mini','45 g']],
+  itens:[['Tangerina','Cítrico, fresco e levemente doce.','tangerina'],['Maracujá','Frutado tropical, com um toque azedinho.','maracuja'],['Melancia','Frutado leve, doce e refrescante.','melancia'],['Pitaya','Frutado suave, com doçura delicada.','pitaya'],['Coco','Aroma tropical, suave e levemente adocicado.','coco']]}
+];
+const FRAG='Alecrim, alfazema, algodão, aqua, aveia, bambu, baunilha, café, camomila, canela, capim-limão, cheirinho de bebê, erva-doce, flor de laranjeira, hibisco, hortelã, jasmim, maracujá, melancia, morango, pitaya, rosas, sândalo, tangerina'.split(', ');
+const COR={musgo:'text-musgo',ardosia:'text-ardosia',terra:'text-terra',pomar:'text-pomar'};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById('colecoes-lista').innerHTML=COLECOES.map((c,ci)=>{
+  const tx=COR[c.cor];
+  const cards=c.itens.map(([n,d,img])=>`
+    <a href="${WA}" target="_blank" rel="noopener" data-msg="Olá, AURA! Vi o site e quero saber mais sobre o sabonete de ${esc(n)} (coleção ${c.nome}). Pode me ajudar?" data-img="assets/images/catalogo/${img}.jpg" data-img="assets/images/catalogo/${img}.jpg" class="wa-link pcard reveal block bg-white rounded-2xl overflow-hidden shadow-sm w-[calc(50%-8px)] md:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)]">
+      <div class="overflow-hidden"><img src="assets/images/catalogo/${img}.jpg" alt="Sabonete artesanal de ${esc(n)}" class="w-full aspect-square object-cover" loading="lazy"></div>
+      <div class="p-3 sm:p-5"><h3 class="font-serif text-base sm:text-xl ${tx} leading-snug">${esc(n)}</h3><p class="text-xs sm:text-sm text-terra/70 mt-1">${esc(d)}</p>
+      <span class="go inline-flex items-center gap-2 mt-3 sm:mt-4 text-xs sm:text-sm ${tx} font-medium">Pedir no WhatsApp <span aria-hidden="true">→</span></span></div>
+    </a>`).join('');
+  const fmt=c.fmt.map(([n,g])=>`<div class="bg-creme/70 rounded-xl p-3 sm:bg-transparent sm:rounded-none sm:p-0 sm:px-4 sm:first:pl-0"><b class="block text-terra">${n}</b><span class="text-sm text-terra/80">${g}</span></div>`).join('');
+  return `<section id="${c.id}" class="${c.bg} py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs tracking-[.2em] uppercase ${tx}">Coleção ${ci+1} de ${COLECOES.length}</p>
+      <h2 class="font-serif text-4xl md:text-6xl ${tx} mt-2">${c.nome}</h2>
+      <p class="text-terra/80 mt-2 max-w-xl">${c.desc}</p>
+      <div class="flex flex-wrap gap-4 md:gap-6 justify-center mt-8 md:mt-10">${cards}</div>
+      <div class="mt-8 bg-white/70 rounded-2xl p-5">
+        <span class="text-xs tracking-[.15em] uppercase ${tx} mb-3 block">Tamanhos disponíveis · para todos os sabonetes desta coleção</span>
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-y-3 sm:divide-x sm:divide-terra/15">${fmt}</div>
+      </div>
+    </div></section>`;
+}).join('');
+
+document.getElementById('colnav').innerHTML=COLECOES.map(c=>`<a href="#${c.id}" class="chip text-terra px-4 py-2 rounded-full text-sm hover:bg-musgo hover:text-white hover:border-musgo">${c.nome}</a>`).join('');
+
+
+// Monta o link do WhatsApp com a mensagem pronta e o endereço da foto do produto.
+const FONE='558391728787';
+function waHref(el){
+  let t=el.dataset.msg||'';
+  if(el.dataset.img)t+='\n\nFoto: '+new URL(el.dataset.img,location.href).href;
+  return 'https://wa.me/'+FONE+'?text='+encodeURIComponent(t);
 }
-chips.forEach(c=>c.addEventListener('click',()=>setProd(c.dataset.v)));
-document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{setProd(b.dataset.prod);document.getElementById('encomenda').scrollIntoView({behavior:'smooth'})}));
-// O link wa.me/message não aceita texto pré-preenchido: copiamos a mensagem para colar na conversa.
-wa.addEventListener('click',()=>{
-  if(!current)return;
-  try{navigator.clipboard.writeText(msg.textContent).then(()=>{copied.textContent='Mensagem copiada: cole na conversa do WhatsApp.'})}catch(e){}
+document.querySelectorAll('.wa-link').forEach(el=>{el.href=waHref(el)});
+
+// ---- Monte o seu sabonete ----
+const OPCOES={
+  tamanho:['Massageador (120 g)','Médio (75 g)','Mini (45 g)','Trio de minis'],
+  fragrancia:FRAG.map(f=>f.charAt(0).toUpperCase()+f.slice(1)),
+  estilo:['Tradicional','Design artístico','Com argila verde','Com argila branca','Com carvão ativado']
+};
+const SEL={tamanho:'',fragrancia:'',estilo:'Tradicional'};
+const previa=document.getElementById('previa'),enviar=document.getElementById('enviar'),obs=document.getElementById('obs'),aviso=document.getElementById('aviso');
+Object.entries(OPCOES).forEach(([g,lista])=>{
+  const box=document.querySelector(`#montador [data-grupo="${g}"]`);
+  box.innerHTML=lista.map(o=>`<button type="button" class="opt text-sm px-3.5 py-2.5 sm:py-1.5 rounded-full" aria-pressed="${SEL[g]===o}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.opt');if(!b)return;
+    SEL[g]=b.dataset.v;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));atualizar();
+  });
 });
-setProd('');
+function atualizar(){
+  const ok=SEL.tamanho&&SEL.fragrancia;
+  let t='Olá, AURA! Quero montar o meu sabonete:\n• Tamanho: '+(SEL.tamanho||'(a escolher)')+'\n• Fragrância: '+(SEL.fragrancia||'(a escolher)')+'\n• Estilo: '+SEL.estilo;
+  if(obs.value.trim())t+='\n• Observações: '+obs.value.trim();
+  t+='\nPode me ajudar a finalizar o pedido?';
+  previa.textContent=t;
+  enviar.dataset.msg=t;enviar.href=ok?waHref(enviar):'#';
+  enviar.classList.toggle('off',!ok);
+  aviso.textContent=ok?'':'Escolha o tamanho e a fragrância para enviar.';
+}
+obs.addEventListener('input',atualizar);
+atualizar();
+
+const menuBtn=document.getElementById('menuBtn'),menuMovel=document.getElementById('menuMovel');
+function menu(abrir){menuMovel.classList.toggle('hidden',!abrir);menuBtn.setAttribute('aria-expanded',abrir);}
+menuBtn.addEventListener('click',()=>menu(menuMovel.classList.contains('hidden')));
+menuMovel.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+
 </body>
 </html>
