@@ -293,7 +293,8 @@ document.getElementById('colnav').innerHTML=COLECOES.map(c=>`<a href="#${c.id}" 
 const FONE='558391728787';
 function waHref(el){
   let t=el.dataset.msg||'';
-  if(el.dataset.img)t+='\n\nFoto: '+new URL(el.dataset.img,location.href).href;
+  // Cada produto tem uma página própria (p/nome.html) que o WhatsApp mostra com a foto.
+  if(el.dataset.img){const slug=el.dataset.img.split('/').pop().replace('.jpg','');t+='\n\nVeja o sabonete: '+new URL('p/'+slug+'.html',location.href).href;}
   return 'https://wa.me/'+FONE+'?text='+encodeURIComponent(t);
 }
 document.querySelectorAll('.wa-link').forEach(el=>{el.href=waHref(el)});
