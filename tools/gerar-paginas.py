@@ -32,9 +32,9 @@ PRODUTOS = [
  ('melancia','Melancia','Frutado leve, doce e refrescante.','Pomar'),
  ('pitaya','Pitaya','Frutado suave, com doçura delicada.','Pomar'),
  ('coco','Coco','Aroma tropical, suave e levemente adocicado.','Pomar'),
- ('outubro-rosa','Sabonetes do Outubro Rosa','Para campanhas e ações de conscientização.','Eventos e datas'),
- ('divertidas-mentes','Sabonetes Divertidas-Mentes','Coloridos e cheios de personalidade, ótimos para festas.','Eventos e datas'),
- ('natal','Sabonetes de Natal','Laços e detalhes natalinos para presentear.','Eventos e datas'),
+ ('outubro-rosa','Sabonetes para eventos','Para campanhas e ações de conscientização.','Eventos e datas'),
+ ('divertidas-mentes','Lembrancinhas para os seus clientes','Coloridos e cheios de personalidade, ótimos para festas.','Eventos e datas'),
+ ('natal','Sabonetes para datas comemorativas','Laços e detalhes natalinos para presentear.','Eventos e datas'),
 ]
 
 MODELO = """<!doctype html>
